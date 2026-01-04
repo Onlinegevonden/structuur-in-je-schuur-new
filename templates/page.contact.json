@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "header": { "type": "page-header", "settings": { "description": "Heb je een vraag of wil je meer weten? We staan voor je klaar en reageren meestal binnen 24 uur." } },
+    "contact": { "type": "contact" }
+  },
+  "order": ["header", "contact"]
+}

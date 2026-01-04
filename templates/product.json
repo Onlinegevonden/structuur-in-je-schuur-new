@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": { "type": "main-product" },
+    "features": { "type": "product-features" },
+    "guarantee": { "type": "product-guarantee" },
+    "specs": { "type": "product-specs" },
+    "reviews": { "type": "product-reviews" },
+    "faq": { "type": "faq", "settings": { "title": "Veelgestelde vragen over dit product", "subtitle": "" } },
+    "cta": { "type": "cta", "settings": { "title": "Klaar om te bouwen?", "description": "Download het bouwplan en begin dit weekend nog." } }
+  },
+  "order": ["main", "features", "guarantee", "specs", "reviews", "faq", "cta"]
+}

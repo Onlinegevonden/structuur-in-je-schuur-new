@@ -1,0 +1,55 @@
+<section class="section">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+      <p class="section__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="faq-list">
+      {%- for block in section.blocks -%}
+      <div class="accordion-item" {{ block.shopify_attributes }}>
+        <button class="accordion-trigger" data-accordion>
+          <span>{{ block.settings.question }}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">
+          <div class="accordion-content__inner">{{ block.settings.answer }}</div>
+        </div>
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titel", "default": "Veelgestelde vragen" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitel", "default": "Alles wat je wilt weten over de bouwplannen" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Vraag",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Vraag", "default": "Vraag?" },
+        { "type": "textarea", "id": "answer", "label": "Antwoord", "default": "Antwoord." }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "FAQ",
+    "blocks": [
+      { "type": "faq", "settings": { "question": "Welk gereedschap heb ik nodig?", "answer": "Basis gereedschap is voldoende: een cirkelzaag of decoupeerzaag, boormachine, meetlint, winkelhaak en schroevendraaier. Geen professionele werkplaats nodig." } },
+      { "type": "faq", "settings": { "question": "Past de kast in elke schuur?", "answer": "De standaard maten zijn 60 × 40 × 180 cm, maar het bouwplan bevat instructies om de afmetingen aan te passen aan jouw ruimte. Zo past het altijd." } },
+      { "type": "faq", "settings": { "question": "Kan ik andere bakken gebruiken dan IKEA Samla?", "answer": "De standaardmaten zijn geoptimaliseerd voor IKEA Samla 45L bakken, maar het plan bevat ook instructies om aan te passen voor andere bakformaten." } },
+      { "type": "faq", "settings": { "question": "Hoeveel kost het materiaal?", "answer": "Gemiddeld €80-120 aan materiaal bij de bouwmarkt, afhankelijk van de gekozen configuratie (3, 4 of 5 bakken). Veel goedkoper dan kant-en-klare alternatieven." } },
+      { "type": "faq", "settings": { "question": "Wat als ik niet tevreden ben?", "answer": "100% geld-terug-garantie. Stuur binnen 14 dagen een mailtje en je krijgt je geld terug. Geen vragen, geen gedoe." } },
+      { "type": "faq", "settings": { "question": "Krijg ik support als ik vastloop?", "answer": "Ja! Bij elke aankoop krijg je toegang tot e-mail support. Stuur je vraag (inclusief foto's) en je krijgt binnen 24 uur antwoord." } }
+    ]
+  }]
+}
+{% endschema %}

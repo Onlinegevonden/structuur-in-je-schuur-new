@@ -1,0 +1,109 @@
+<section class="section section--muted">
+  <div class="container">
+    <div class="section__header">
+      {%- if section.settings.badge != blank -%}
+      <span class="badge">{{ section.settings.badge }}</span>
+      {%- endif -%}
+      <h2 class="section__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+      <p class="section__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="benefits-grid">
+      {%- for block in section.blocks -%}
+      <div class="card" {{ block.shopify_attributes }}>
+        <div class="benefit__icon">
+          {%- case block.settings.icon -%}
+            {%- when 'map-pin' -%}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            {%- when 'lightbulb' -%}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+            {%- when 'clock' -%}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            {%- when 'shield' -%}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            {%- when 'box' -%}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            {%- when 'check-circle' -%}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          {%- endcase -%}
+        </div>
+        <h3 class="benefit__title">{{ block.settings.title }}</h3>
+        <p class="benefit__description">{{ block.settings.description }}</p>
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Voordelen",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "Waarom onze bouwplannen"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titel",
+      "default": "Ontworpen voor succes"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitel",
+      "default": "Onze bouwplannen zijn door honderden Nederlandse klussers getest en verfijnd."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Voordeel",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icoon",
+          "options": [
+            { "value": "map-pin", "label": "Locatie pin" },
+            { "value": "lightbulb", "label": "Lamp" },
+            { "value": "clock", "label": "Klok" },
+            { "value": "shield", "label": "Schild" },
+            { "value": "box", "label": "Box" },
+            { "value": "check-circle", "label": "Vinkje" }
+          ],
+          "default": "check-circle"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "Voordeel"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Beschrijving",
+          "default": "Beschrijving van het voordeel."
+        }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Voordelen",
+    "blocks": [
+      { "type": "benefit", "settings": { "icon": "map-pin", "title": "100% Nederlands", "description": "Alle materialen zijn verkrijgbaar bij Gamma, Praxis en Hornbach. Geen gedoe met Amerikaanse maten." } },
+      { "type": "benefit", "settings": { "icon": "lightbulb", "title": "Beginner-vriendelijk", "description": "Duidelijke stap-voor-stap instructies met foto's. Geen ervaring nodig, basisgereedschap volstaat." } },
+      { "type": "benefit", "settings": { "icon": "clock", "title": "Weekend project", "description": "Elk project is ontworpen om in één weekend af te ronden. Van chaos naar controle in 48 uur." } },
+      { "type": "benefit", "settings": { "icon": "shield", "title": "100% Garantie", "description": "Niet tevreden? Je krijgt je geld terug. Geen vragen, geen gedoe. Wij geloven in onze bouwplannen." } },
+      { "type": "benefit", "settings": { "icon": "box", "title": "IKEA compatible", "description": "Speciaal ontworpen voor IKEA Samla boxen. De perfecte combinatie van kwaliteit en prijs." } },
+      { "type": "benefit", "settings": { "icon": "check-circle", "title": "Direct starten", "description": "Na aankoop direct downloaden en beginnen. Print de zaaglijst en ga naar de bouwmarkt." } }
+    ]
+  }]
+}
+{% endschema %}

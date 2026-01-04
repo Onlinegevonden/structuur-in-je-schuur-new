@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "header": { "type": "page-header", "settings": { "description": "Alles wat je wilt weten over onze bouwplannen. Staat je vraag er niet bij? Neem gerust contact met ons op." } },
+    "faq": { "type": "faq" },
+    "cta": { "type": "page-cta", "settings": { "title": "Vraag niet beantwoord?", "description": "Stuur ons een bericht en we helpen je graag verder.", "button_text": "Neem contact op", "button_url": "/pages/contact" } }
+  },
+  "order": ["header", "faq", "cta"]
+}

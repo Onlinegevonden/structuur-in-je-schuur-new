@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "hero": { "type": "hero" },
+    "benefits": { "type": "benefits" },
+    "how-it-works": { "type": "how-it-works" },
+    "testimonials": { "type": "testimonials" },
+    "faq": { "type": "faq" },
+    "cta": { "type": "cta" }
+  },
+  "order": ["hero", "benefits", "how-it-works", "testimonials", "faq", "cta"]
+}

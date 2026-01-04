@@ -1,0 +1,45 @@
+<section class="collection">
+  <div class="container">
+    <div class="collection__header">
+      <h1 class="collection__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+      <p class="collection__description">{{ collection.description }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if collection.products.size > 0 -%}
+    <div class="products-grid">
+      {%- for product in collection.products -%}
+      <a href="{{ product.url }}" class="product-card">
+        <div class="product-card__image">
+          {%- if product.featured_image != blank -%}
+          <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title }}" loading="lazy">
+          {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+        <div class="product-card__info">
+          <h2 class="product-card__title">{{ product.title }}</h2>
+          {%- if product.description != blank -%}
+          <p class="product-card__description">{{ product.description | strip_html | truncate: 80 }}</p>
+          {%- endif -%}
+          <div class="product-card__footer">
+            <span class="product-card__price">{{ product.price | money }}</span>
+            <span class="btn btn-brand">Bekijk</span>
+          </div>
+        </div>
+      </a>
+      {%- endfor -%}
+    </div>
+    {%- else -%}
+    <p style="text-align: center; color: var(--muted-foreground);">Er zijn nog geen producten in deze collectie.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collectie",
+  "presets": [{ "name": "Collectie" }]
+}
+{% endschema %}
